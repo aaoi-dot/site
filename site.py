@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-"""site.py: domain + theme + one v2 manifest -> a plain HTML/CSS/JS site in out/<domain>/.
-
-    python site.py --domain statpoint.co.uk --theme "API for web statistics, small family-run business" [--notes ...] [--yes]
-    python site.py --domain statpoint.co.uk     # resume an unfinished site
-
-Steps (each saved, so a run can stop and resume):
-  1. brief   theme + manifest -> business facts, pages, design brief   (brief.json; one optional question)
-  2. copy    brief + voice -> every page's words                        (content.md)
-  3. build   first call: CSS (+ JS) + home page; then one call per page
-  4. finish  local: fonts subset in, comments stripped per manifest, links checked (build.json when done)
-"""
 import argparse, itertools, json, os, posixpath, random, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
